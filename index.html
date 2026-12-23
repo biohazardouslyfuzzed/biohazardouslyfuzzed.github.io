@@ -374,5 +374,5 @@ hubungi:['✉️ Hubungi Kami','<p>Ada pertanyaan, saran, atau nemu error? Hubun
 function showInfo(k){document.getElementById('infoTitle').innerHTML=INFO[k][0];document.getElementById('infoBody').innerHTML=INFO[k][1];document.getElementById('infoBg').style.display='block';}
 function closeInfo(){document.getElementById('infoBg').style.display='none';}
 function setTopik(b){topik=b.innerText;var bs=b.parentNode.querySelectorAll('button');bs.forEach(function(x){x.style.background='#fff';x.style.borderColor='#ccc';});b.style.background='#eefaf1';b.style.borderColor='#12a150';document.getElementById('mailBtn').href='mailto:hitunglaris@gmail.com?subject='+encodeURIComponent(topik+' HitungLaris');}
-</script>
+document.querySelectorAll('p,div,footer,small,span').forEach(function(e){if(e.textContent.indexOf('Gratis dipakai')>-1&&e.textContent.indexOf('Kebijakan Privasi')<0&&e.querySelectorAll('*').length<3)e.remove()});</script>
 </body></html>
