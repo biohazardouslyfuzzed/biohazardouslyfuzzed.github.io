@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><body>
+<script>
+let img=new Image();
+img.onload=()=>{
+let c=document.createElement('canvas');
+c.width=c.height=512;
+c.getContext('2d').drawImage(img,0,0,512,512);
+let a=document.createElement('a');
+a.download='icon.png';
+a.href=c.toDataURL('image/png');
+a.textContent='DOWNLOAD ICON.PNG';
+a.style.fontSize='40px';
+document.body.appendChild(a);
+};
+img.src='icon.svg';
+</script></body></html>
