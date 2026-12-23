@@ -197,4 +197,115 @@ function ubahNominal(qris,nominal){
 }
 </script>
 </body>
+</html><script>
+const TOOLS=[
+{ic:'🏷️',t:'Hitung Diskon',d:'Harga setelah diskon dan hematnya berapa.',f:[['harga','Harga awal (Rp)',0],['diskon','Diskon (%)',0]],c:v=>{const h=v.harga*v.diskon/100;return 'Kamu hemat: '+rp(h)+'<br>Bayar: <b>'+rp(v.harga-h)+'</b>'}},
+{ic:'📊',t:'Margin vs Markup',d:'Bedanya margin dan markup, biar nggak salah harga.',f:[['modal','Modal per pcs (Rp)',0],['harga','Harga jual (Rp)',0]],c:v=>{const u=v.harga-v.modal;return 'Untung per pcs: <b>'+rp(u)+'</b><br>Margin: '+(v.harga?u/v.harga*100:0).toFixed(1)+'%<br>Markup: '+(v.modal?u/v.modal*100:0).toFixed(1)+'%'}},
+{ic:'🎯',t:'Balik Modal (BEP)',d:'Harus jual berapa pcs biar nggak rugi.',f:[['tetap','Biaya tetap per bulan (Rp)',0],['harga','Harga jual per pcs (Rp)',0],['modal','Modal per pcs (Rp)',0]],c:v=>{const m=v.harga-v.modal;if(m<=0)return 'Harga jual harus di atas modal ya';const pcs=Math.ceil(v.tetap/m);return 'Minimal jual: <b>'+pcs.toLocaleString('id-ID')+' pcs/bulan</b><br>Atau sekitar '+Math.ceil(pcs/30)+' pcs/hari'}},
+{ic:'📦',t:'Harga Grosir',d:'Harga spesial buat pembeli borongan.',f:[['harga','Harga satuan (Rp)',0],['qty','Beli berapa pcs',0],['diskon','Diskon grosir (%)',0]],c:v=>{const per=v.harga*(1-v.diskon/100);return 'Harga per pcs: <b>'+rp(per)+'</b><br>Total bayar: <b>'+rp(per*v.qty)+'</b><br>Pembeli hemat: '+rp(v.harga*v.qty-per*v.qty)}},
+{ic:'🚚',t:'Ongkir Volumetrik',d:'Berat kena ongkir dari ukuran paket.',f:[['p','Panjang (cm)',0],['l','Lebar (cm)',0],['t','Tinggi (cm)',0],['berat','Berat asli (kg)',0],['tarif','Tarif per kg (Rp)',0]],c:v=>{const vol=v.p*v.l*v.t/6000,kena=Math.max(vol,v.berat);return 'Berat volumetrik: '+vol.toFixed(2)+' kg<br>Berat kena ongkir: <b>'+kena.toFixed(2)+' kg</b>'+(v.tarif?'<br>Estimasi ongkir: <b>'+rp(Math.ceil(kena)*v.tarif)+'</b>':'')}},{ic:'👷',t:'Upah per Pcs',d:'Biaya tenaga kerja masuk ke HPP berapa.',f:[['gaji','Gaji per bulan (Rp)',0],['hari','Hari kerja per bulan',26],['pcs','Produksi per hari (pcs)',0]],c:v=>{const total=v.hari*v.pcs;return total?'Upah per pcs: <b>'+rp(v.gaji/total)+'</b><br>Total produksi: '+total.toLocaleString('id-ID')+' pcs/bulan':'Isi produksi per hari dulu ya'}},
+{ic:'⚡',t:'Biaya Listrik Produksi',d:'Listrik alat produksi per pcs.',f:[['watt','Daya alat (watt)',0],['jam','Dipakai berapa jam',0],['tarif','Tarif per kWh (Rp)',1445],['pcs','Jadi berapa pcs',0]],c:v=>{const kwh=v.watt/1000*v.jam,biaya=kwh*v.tarif;return 'Pakai listrik: '+kwh.toFixed(2)+' kWh<br>Total biaya: '+rp(biaya)+(v.pcs?'<br>Per pcs: <b>'+rp(biaya/v.pcs)+'</b>':'')}},
+{ic:'📈',t:'ROI Usaha',d:'Modal usaha balik dalam berapa bulan.',f:[['modal','Modal awal (Rp)',0],['untung','Untung bersih per bulan (Rp)',0]],c:v=>v.untung?'Balik modal: <b>'+(v.modal/v.untung).toFixed(1)+' bulan</b><br>ROI per tahun: '+(v.untung*12/v.modal*100).toFixed(0)+'%':'Isi untung per bulan dulu ya'},
+{ic:'🐷',t:'Target Tabungan',d:'Nabung segini, kapan tercapai.',f:[['target','Target (Rp)',0],['sudah','Sudah terkumpul (Rp)',0],['perhari','Nabung per hari (Rp)',0]],c:v=>{const sisa=v.target-v.sudah;if(sisa<=0)return '<b>Target sudah tercapai 🎉</b>';if(!v.perhari)return 'Sisa: '+rp(sisa);const hari=Math.ceil(sisa/v.perhari),tgl=new Date(Date.now()+hari*864e5).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});return 'Sisa: '+rp(sisa)+'<br>Tercapai dalam: <b>'+hari+' hari</b><br>Sekitar tanggal: <b>'+tgl+'</b>'}},
+{ic:'💳',t:'Hitung Cicilan',d:'Cicilan per bulan, bunga flat.',f:[['harga','Harga barang (Rp)',0],['dp','DP (Rp)',0],['bulan','Berapa bulan',12],['bunga','Bunga per bulan (%)',0]],c:v=>{const pokok=v.harga-v.dp,total=pokok*(1+v.bunga/100*v.bulan);return v.bulan?'Cicilan per bulan: <b>'+rp(total/v.bulan)+'</b><br>Total dibayar: '+rp(v.dp+total):'Isi berapa bulan dulu ya'}},{ic:'🔀',t:'Persen Naik / Turun',d:'Harga bahan naik berapa persen.',f:[['awal','Harga awal (Rp)',0],['akhir','Harga sekarang (Rp)',0]],c:v=>{if(!v.awal)return 'Isi harga awal dulu ya';const s=v.akhir-v.awal,p=s/v.awal*100;return (s>=0?'Naik ':'Turun ')+'<b>'+rp(Math.abs(s))+' ('+Math.abs(p).toFixed(1)+'%)</b>'}},
+{ic:'🗃️',t:'Stok & Reorder',d:'Stok habis kapan, pesan lagi kapan.',f:[['stok','Stok sekarang (pcs)',0],['laku','Laku per hari (pcs)',0],['lead','Waktu kirim supplier (hari)',3]],c:v=>{if(!v.laku)return 'Isi laku per hari dulu ya';return 'Stok habis dalam: <b>'+Math.floor(v.stok/v.laku)+' hari</b><br>Pesan lagi kalau stok tinggal: <b>'+Math.ceil(v.laku*v.lead)+' pcs</b>'}},
+{ic:'🥄',t:'Skala Resep',d:'Resep buat 20 pcs, mau bikin 50 pcs.',f:[['asal','Resep aslinya buat (pcs)',0],['mau','Mau bikin (pcs)',0],['bahan','Bahan di resep (gram)',0]],c:v=>v.asal?'Bahan yang dibutuhkan: <b>'+Math.round(v.bahan*v.mau/v.asal).toLocaleString('id-ID')+' gram</b>':'Isi resep aslinya dulu ya'},
+{ic:'💵',t:'Hitung Kembalian',d:'Pembeli bayar segini, kembali berapa.',f:[['total','Total belanja (Rp)',0],['bayar','Pembeli bayar (Rp)',0]],c:v=>{const k=v.bayar-v.total;return k<0?'Uangnya kurang: <b>'+rp(-k)+'</b>':'Kembalian: <b>'+rp(k)+'</b>'}}
+];
+const gridBaru=document.createElement('div');gridBaru.className='grid';
+document.querySelector('.grid').after(gridBaru);
+TOOLS.forEach((t,i)=>{
+ const kartu=document.createElement('div');kartu.className='card';
+ kartu.innerHTML='<div class="ic">'+t.ic+'</div><h3>'+t.t+'</h3><p>'+t.d+'</p>';
+ kartu.onclick=()=>ke('tool'+i);gridBaru.appendChild(kartu);
+ const s=document.createElement('section');s.className='tool';s.id='tool'+i;
+ s.innerHTML='<h2>'+t.ic+' '+t.t+'</h2><p class="sub">'+t.d+'</p>'+
+  t.f.map(f=>'<label>'+f[1]+'</label><input id="f'+i+'_'+f[0]+'" type="number" inputmode="numeric" value="'+(f[2]||'')+'">').join('')+
+  '<br><button class="btn" onclick="hitungTool('+i+')">Hitung</button><div class="hasil" id="r'+i+'"></div>';
+ document.querySelector('footer').before(s);
+});
+function hitungTool(i){const v={};TOOLS[i].f.forEach(f=>v[f[0]]=n('f'+i+'_'+f[0]));tampil('r'+i,TOOLS[i].c(v))}
+</script><script>
+function crc16fix(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function perbaikiQR(p){
+ const tags=[];let i=0;
+ while(i<p.length-4){const id=p.substr(i,2),len=parseInt(p.substr(i+2,2));if(isNaN(len))return p;tags.push([id,p.substr(i+4,len)]);i+=4+len}
+ const bersih=tags.filter(t=>!['55','56','57','63'].includes(t[0]));
+ let out=bersih.map(t=>t[0]+String(t[1].length).padStart(2,'0')+t[1]).join('')+'6304';
+ return out+crc16fix(out);
+}
+new MutationObserver(()=>{
+ document.querySelectorAll('section').forEach(sec=>{
+  if(!sec.textContent.includes('QR Nominal'))return;
+  const cv=sec.querySelector('canvas');if(!cv||cv.dataset.cek)return;
+  cv.dataset.cek=1;
+  const ctx=cv.getContext('2d');
+  const kode=jsQR(ctx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);
+  if(!kode)return;
+  const benar=perbaikiQR(kode.data);
+  const kotak=cv.parentElement;
+  if(benar!==kode.data){
+   kotak.innerHTML='';
+   new QRCode(kotak,{text:benar,width:280,height:280,correctLevel:QRCode.CorrectLevel.M});
+  }
+  if(!sec.querySelector('.btnUnduhQR')){
+   const b=document.createElement('button');b.className='btn btnUnduhQR';b.textContent='⬇️ Download QR';
+   b.onclick=()=>{
+    const c=sec.querySelector('canvas'),k=document.createElement('canvas');
+    k.width=k.height=900;const x=k.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,900,900);
+    x.imageSmoothingEnabled=false;x.drawImage(c,50,50,800,800);
+    const a=document.createElement('a');a.download='qr-nominal.png';a.href=k.toDataURL('image/png');a.click();
+   };
+   kotak.after(b);
+  }
+ });
+}).observe(document.body,{childList:true,subtree:true});
+</script><script>
+document.querySelectorAll('section').forEach(sec=>{
+ const tombol=sec.querySelector('.btn');if(!tombol)return;
+ const r=document.createElement('button');
+ r.textContent='↺ Reset';
+ r.style.cssText='width:100%;margin-top:10px;padding:14px;border:2px solid #0a7a42;background:#fff;color:#0a7a42;border-radius:12px;font-size:16px;font-weight:bold';
+ r.onclick=()=>{
+  sec.querySelectorAll('input,textarea').forEach(el=>{el.value=el.defaultValue||''});
+  sec.querySelectorAll('.hasil').forEach(h=>{h.innerHTML='';h.style.display='none'});
+ };
+ tombol.after(r);
+});
+</script><script>
+(function(){
+ const f=document.querySelector('footer');if(!f)return;
+ const daftar=[...document.querySelectorAll('section')].filter(s=>s.querySelector('h2'));
+ f.innerHTML='<div style="font-weight:bold;font-size:18px;color:#0a7a42">HitungLaris</div>'+
+ '<p>Kalkulator gratis buat penjual Indonesia.<br>Hitung dulu, baru jualan. Biar laris beneran untung.</p>'+
+ '<div id="menuFooter" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0"></div>'+
+ '<p style="font-size:13px">© 2026 HitungLaris. Gratis dipakai, tanpa daftar, tanpa iklan.<br>Data hitunganmu tidak disimpan dan tidak dikirim ke mana-mana.</p>';
+ const menu=f.querySelector('#menuFooter');
+ daftar.forEach(s=>{
+  const a=document.createElement('a');
+  a.textContent=s.querySelector('h2').textContent.trim();
+  a.href='#';a.style.cssText='background:#e8f5ee;color:#0a7a42;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:14px';
+  a.onclick=e=>{e.preventDefault();s.scrollIntoView({behavior:'smooth'})};
+  menu.appendChild(a);
+ });
+})();
+</script><script>
+function ubahNominal(qris,nominal){
+ const tags=[];let i=0;
+ while(i<qris.length-4){
+  const id=qris.substr(i,2),len=parseInt(qris.substr(i+2,2));
+  if(isNaN(len))throw 'bukan QRIS';
+  tags.push([id,qris.substr(i+4,len)]);i+=4+len;
+ }
+ if(!tags.some(t=>t[0]=='58'&&t[1]=='ID'))throw 'bukan QRIS';
+ const bersih=tags.filter(t=>!['54','55','56','57','63'].includes(t[0]));
+ bersih.forEach(t=>{if(t[0]=='01')t[1]='12'});
+ const amt=String(Math.round(nominal));
+ const pos=bersih.findIndex(t=>t[0]=='53');
+ bersih.splice(pos+1,0,['54',amt]);
+ let out=bersih.map(t=>t[0]+String(t[1].length).padStart(2,'0')+t[1]).join('')+'6304';
+ return out+crc16fix(out);
+}
+</script></body>
 </html>
