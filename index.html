@@ -4,101 +4,197 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HitungLaris - Hitung HPP, Harga Jual & Untung Jualan</title>
+<meta name="description" content="Kalkulator gratis buat penjual online: hitung HPP, harga jual Shopee, untung bersih, split bill, invoice, dan QRIS nominal.">
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6f4;color:#17251b}
-header{position:sticky;top:0;background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 8px #0001;z-index:9}
-.logo{font-size:22px;font-weight:900}.logo span{color:#0a7a42}
-.btn{background:#0a7a42;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
-.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}
-.hero{text-align:center;padding:28px 8px}
-.badge{display:inline-block;background:#e2f4e9;color:#0a7a42;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:bold}
-h1{font-size:38px;line-height:1.15;margin:16px 0}h1 span{color:#0a7a42}
-.hero p{color:#5a6a5e;font-size:17px;line-height:1.6}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-.card{background:#fff;border-radius:16px;padding:18px;cursor:pointer;border:2px solid transparent}
-.card.aktif{border-color:#0a7a42}.ikon{font-size:30px}.card h3{margin:10px 0 6px}.card p{margin:0;color:#66756a;font-size:14px;line-height:1.5}
-.panel{background:#fff;border-radius:18px;padding:22px;margin-top:18px}
-label{display:block;font-weight:bold;margin-top:16px}
-input{width:100%;padding:13px;margin-top:7px;border:1px solid #ccd6ce;border-radius:11px;font-size:16px}
-.bahan{display:grid;grid-template-columns:1.4fr 1fr 42px;gap:8px;margin-top:10px}
-.hapus{background:#ffe9e9;color:#c0392b;border:0;border-radius:10px;font-size:18px}
-.tambah{width:100%;margin-top:12px;padding:13px;border:2px dashed #0a7a42;background:#eef8f1;color:#0a7a42;border-radius:11px;font-weight:bold}
-input[type=range]{padding:0}
-.hasil{background:#0a7a42;color:#fff;border-radius:16px;padding:20px;margin-top:22px;line-height:1.8}
-.hasil b{font-size:22px}
-footer{text-align:center;color:#7a877d;padding:28px;font-size:14px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:52px}}
+*{box-sizing:border-box;margin:0;font-family:system-ui,Arial,sans-serif}
+body{background:#f4f7f4;color:#14201a}
+header{position:sticky;top:0;background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 6px #0001;z-index:9}
+.logo{font-size:24px;font-weight:800}.logo span{color:#0a7a42}
+.btn{background:#0a7a42;color:#fff;border:0;padding:12px 20px;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;width:100%}
+.btn2{background:#e7f4ec;color:#0a7a42}
+header .btn{width:auto}
+main{max-width:980px;margin:auto;padding:20px}
+.hero{text-align:center;padding:36px 10px}
+.hero h1{font-size:42px;line-height:1.15}.hero h1 span{color:#0a7a42}
+.hero p{color:#5a6b60;font-size:18px;margin:16px auto 24px;max-width:560px}
+.hero .btn{width:auto;padding:16px 34px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 30px}
+.card{background:#fff;border-radius:20px;padding:22px;cursor:pointer;border:2px solid transparent}
+.card:hover{border-color:#0a7a42}
+.card .ic{font-size:36px}.card h3{font-size:22px;margin:10px 0 6px}.card p{color:#5a6b60;line-height:1.45}
+.tool{background:#fff;border-radius:22px;padding:24px;margin:22px 0;scroll-margin-top:80px}
+.tool h2{font-size:26px;margin-bottom:6px}.tool .sub{color:#5a6b60;margin-bottom:18px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;padding:14px;border:1.5px solid #cfd8d1;border-radius:12px;font-size:16px;background:#fbfdfb}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hasil{background:#e7f4ec;border-radius:16px;padding:18px;margin-top:20px;line-height:1.7;font-size:17px;display:none}
+.hasil b{color:#0a7a42;font-size:20px}
+pre{white-space:pre-wrap;background:#f4f7f4;padding:16px;border-radius:14px;margin-top:16px;font-size:15px;line-height:1.6}
+#qrOut{display:flex;justify-content:center;margin:18px 0}
+#qrOut img,#qrOut canvas{border:10px solid #fff;box-shadow:0 2px 12px #0002}
+footer{text-align:center;color:#5a6b60;padding:34px 20px;line-height:1.7}
+@media(max-width:640px){.hero h1{font-size:34px}.grid{grid-template-columns:1fr 1fr;gap:12px}.card{padding:16px}.card h3{font-size:19px}}
 </style>
 </head>
 <body>
-<header><div class="logo">Hitung<span>Laris</span></div><button class="btn" onclick="keHPP()">Mulai Hitung</button></header>
-<div class="wrap">
+<header><div class="logo">Hitung<span>Laris</span></div><button class="btn" onclick="ke('hpp')">Mulai Hitung</button></header>
+<main>
 <section class="hero">
-<div class="badge">GRATIS TANPA DAFTAR</div>
-<h1>Hitung HPP, harga jual, dan untung <span>tanpa ribet.</span></h1>
-<p>Buat penjual makanan, online shop, dan UMKM. Isi angka, hasil keluar detik itu juga.</p>
-<button class="btn" onclick="keHPP()">Coba Hitung HPP</button>
+<h1>Hitung modal, harga jual, dan untung <span>tanpa ribet.</span></h1>
+<p>Buat penjual makanan, reseller, dan UMKM. Isi angka, hasilnya langsung keluar. Gratis, tanpa daftar.</p>
+<button class="btn" onclick="ke('hpp')">Hitung HPP Sekarang</button>
 </section>
 <div class="grid">
-<div class="card aktif" onclick="keHPP()"><div class="ikon">🧮</div><h3>Hitung HPP</h3><p>Modal per pcs dari bahan, kemasan, dan ongkir.</p></div>
-<div class="card" onclick="segera()"><div class="ikon">🛒</div><h3>Harga Jual Shopee</h3><p>Hitung harga biar tetap untung setelah admin.</p></div>
-<div class="card" onclick="segera()"><div class="ikon">💰</div><h3>Untung Bersih</h3><p>Cek laba asli dari harga jual dan semua biaya.</p></div>
-<div class="card" onclick="segera()"><div class="ikon">👥</div><h3>Split Bill</h3><p>Bagi tagihan bareng teman, adil sampai rupiah.</p></div>
-<div class="card" onclick="segera()"><div class="ikon">🧾</div><h3>Bikin Invoice</h3><p>Nota rapi buat kirim ke pembeli lewat WA.</p></div>
-<div class="card" onclick="segera()"><div class="ikon">📱</div><h3>QR Nominal</h3><p>QRIS dengan nominal pas, pembeli tinggal scan.</p></div>
+<div class="card" onclick="ke('hpp')"><div class="ic">🧮</div><h3>Hitung HPP</h3><p>Modal per pcs dari bahan, kemasan, dan ongkir.</p></div>
+<div class="card" onclick="ke('shopee')"><div class="ic">🛒</div><h3>Harga Jual Shopee</h3><p>Hitung harga biar tetap untung setelah admin.</p></div>
+<div class="card" onclick="ke('untung')"><div class="ic">💰</div><h3>Untung Bersih</h3><p>Cek laba asli dari harga jual dan semua biaya.</p></div>
+<div class="card" onclick="ke('split')"><div class="ic">👥</div><h3>Split Bill</h3><p>Bagi tagihan bareng teman, adil sampai rupiah.</p></div>
+<div class="card" onclick="ke('invoice')"><div class="ic">🧾</div><h3>Bikin Invoice</h3><p>Nota rapi buat kirim ke pembeli lewat WA.</p></div>
+<div class="card" onclick="ke('qr')"><div class="ic">📱</div><h3>QR Nominal</h3><p>QRIS dengan nominal pas, pembeli tinggal scan.</p></div>
 </div>
-<section class="panel" id="hpp">
-<h2>🧮 Kalkulator HPP</h2>
-<label>Nama produk</label>
-<input id="produk" placeholder="Contoh: Seblak Ceker">
-<label>Bahan-bahan (nama dan harga total)</label>
-<div id="daftarBahan"></div>
-<button class="tambah" onclick="tambahBahan()">+ Tambah Bahan</button>
-<label>Biaya kemasan total (Rp)</label>
-<input id="kemasan" type="number" placeholder="Contoh: 10000">
-<label>Ongkir / transport belanja (Rp)</label>
-<input id="ongkir" type="number" placeholder="Contoh: 15000">
-<label>Jadi berapa pcs?</label>
-<input id="pcs" type="number" placeholder="Contoh: 20">
-<label>Target untung: <span id="labelTarget">40</span>%</label>
-<input id="target" type="range" min="5" max="80" value="40" oninput="hitung()">
-<div class="hasil" id="hasil">Isi bahan dan jumlah pcs, hasilnya muncul di sini.</div>
-</section>
-</div>
-<footer>HitungLaris, dibuat buat penjual Indonesia.</footer>
+
+<section class="tool" id="hpp"><h2>🧮 Kalkulator HPP</h2><p class="sub">Modal per pcs dari bahan, kemasan, dan ongkir.</p>
+<label>Nama produk</label><input id="hNama" placeholder="Contoh: Bakso">
+<div class="row"><div><label>Bahan utama (Rp)</label><input id="hBahan" type="number" inputmode="numeric"></div>
+<div><label>Bumbu / bahan lain (Rp)</label><input id="hLain" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label>Biaya kemasan (Rp)</label><input id="hKemas" type="number" inputmode="numeric"></div>
+<div><label>Ongkir belanja (Rp)</label><input id="hOngkir" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label>Jadi berapa pcs?</label><input id="hPcs" type="number" inputmode="numeric"></div>
+<div><label>Target untung (%)</label><input id="hTarget" type="number" value="40"></div></div>
+<br><button class="btn" onclick="hitungHPP()">Hitung HPP</button><div class="hasil" id="hHasil"></div></section>
+
+<section class="tool" id="shopee"><h2>🛒 Harga Jual Shopee</h2><p class="sub">Harga yang harus dipasang biar untungmu nggak kemakan admin.</p>
+<div class="row"><div><label>Modal per pcs (Rp)</label><input id="sModal" type="number" inputmode="numeric"></div>
+<div><label>Target untung per pcs (Rp)</label><input id="sUntung" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label>Admin marketplace (%)</label><input id="sAdmin" type="number" value="10"></div>
+<div><label>Biaya tetap per order (Rp)</label><input id="sTetap" type="number" value="1250"></div></div>
+<br><button class="btn" onclick="hitungShopee()">Hitung Harga Jual</button><div class="hasil" id="sHasil"></div></section>
+<section class="tool" id="untung"><h2>💰 Untung Bersih</h2><p class="sub">Laba asli setelah modal, admin, dan ongkir yang kamu tanggung.</p>
+<div class="row"><div><label>Harga jual per pcs (Rp)</label><input id="uHarga" type="number" inputmode="numeric"></div>
+<div><label>Terjual berapa pcs?</label><input id="uQty" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label>Modal per pcs (Rp)</label><input id="uModal" type="number" inputmode="numeric"></div>
+<div><label>Admin (%)</label><input id="uAdmin" type="number" value="0"></div></div>
+<div class="row"><div><label>Ongkir kamu tanggung (Rp)</label><input id="uOngkir" type="number" value="0"></div>
+<div><label>Biaya lain-lain (Rp)</label><input id="uLain" type="number" value="0"></div></div>
+<br><button class="btn" onclick="hitungUntung()">Hitung Untung Bersih</button><div class="hasil" id="uHasil"></div></section>
+
+<section class="tool" id="split"><h2>👥 Split Bill</h2><p class="sub">Bagi tagihan bareng teman, sudah termasuk pajak dan tip.</p>
+<label>Total tagihan (Rp)</label><input id="bTotal" type="number" inputmode="numeric">
+<div class="row"><div><label>Berapa orang?</label><input id="bOrang" type="number" inputmode="numeric"></div>
+<div><label>Pajak (%)</label><input id="bPajak" type="number" value="10"></div></div>
+<label>Tip / service (%)</label><input id="bTip" type="number" value="0">
+<br><button class="btn" onclick="hitungSplit()">Bagi Tagihan</button><div class="hasil" id="bHasil"></div></section>
+
+<section class="tool" id="invoice"><h2>🧾 Bikin Invoice</h2><p class="sub">Nota rapi, tinggal copy atau kirim lewat WhatsApp.</p>
+<div class="row"><div><label>Nama toko</label><input id="iToko" placeholder="Contoh: Dapur Laris"></div>
+<div><label>Nama pembeli</label><input id="iPembeli" placeholder="Contoh: Kak Sari"></div></div>
+<label>Nama barang</label><input id="iBarang" placeholder="Contoh: Bakso Frozen">
+<div class="row"><div><label>Jumlah</label><input id="iQty" type="number" value="1"></div>
+<div><label>Harga satuan (Rp)</label><input id="iHarga" type="number" inputmode="numeric"></div></div>
+<div class="row"><div><label>Ongkir (Rp)</label><input id="iOngkir" type="number" value="0"></div>
+<div><label>Diskon (Rp)</label><input id="iDiskon" type="number" value="0"></div></div>
+<br><button class="btn" onclick="bikinInvoice()">Bikin Invoice</button>
+<div id="iHasil" style="display:none"><pre id="iTeks"></pre><br>
+<button class="btn btn2" onclick="copyInvoice()">Copy Invoice</button><br><br>
+<button class="btn" onclick="kirimWA()">Kirim via WhatsApp</button></div></section>
+<section class="tool" id="qr"><h2>📱 QR Nominal</h2><p class="sub">Upload QRIS kamu, isi nominal, pembeli tinggal scan tanpa ketik angka. QRIS diproses di HP kamu, tidak diupload ke mana-mana.</p>
+<label>Foto / screenshot QRIS kamu</label><input id="qFile" type="file" accept="image/*">
+<label>Nominal (Rp)</label><input id="qNominal" type="number" inputmode="numeric" placeholder="Contoh: 25000">
+<br><button class="btn" onclick="bikinQR()">Buat QR Nominal</button>
+<div id="qrOut"></div><div class="hasil" id="qHasil"></div></section>
+</main>
+<footer><b>HitungLaris</b><br>Kalkulator gratis buat penjual Indonesia.<br>Hitung dulu, baru jualan. Biar laris beneran untung.</footer>
 <script>
-function rp(n){return "Rp"+Math.round(n).toLocaleString("id-ID")}
-function keHPP(){document.getElementById("hpp").scrollIntoView({behavior:"smooth"})}
-function segera(){alert("Tool ini lagi disiapin, nyusul tahap berikutnya ya.")}
-function tambahBahan(nama,harga){
-var d=document.createElement("div");d.className="bahan";
-d.innerHTML='<input placeholder="Nama bahan" value="'+(nama||"")+'"><input type="number" placeholder="Harga Rp" value="'+(harga||"")+'" oninput="hitung()"><button class="hapus" onclick="this.parentNode.remove();hitung()">×</button>';
-document.getElementById("daftarBahan").appendChild(d);
+const $=id=>document.getElementById(id);
+const n=id=>parseFloat($(id).value)||0;
+const rp=x=>'Rp'+Math.round(x).toLocaleString('id-ID');
+function ke(id){$(id).scrollIntoView({behavior:'smooth'})}
+function tampil(id,html){const e=$(id);e.innerHTML=html;e.style.display='block'}function hitungHPP(){
+ const total=n('hBahan')+n('hLain')+n('hKemas')+n('hOngkir'),pcs=n('hPcs');
+ if(!pcs)return alert('Isi dulu jadi berapa pcs ya');
+ const hpp=total/pcs,harga=hpp/(1-n('hTarget')/100);
+ tampil('hHasil',($('hNama').value?'<b>'+$('hNama').value+'</b><br>':'')+
+ 'Total modal: '+rp(total)+'<br>HPP per pcs: <b>'+rp(hpp)+'</b><br>'+
+ 'Saran harga jual: <b>'+rp(harga)+'</b><br>Untung per pcs: '+rp(harga-hpp));
 }
-function hitung(){
-var total=0,items=document.querySelectorAll("#daftarBahan input[type=number]");
-items.forEach(function(i){total+=Number(i.value)||0});
-total+=(Number(document.getElementById("kemasan").value)||0);
-total+=(Number(document.getElementById("ongkir").value)||0);
-var pcs=Number(document.getElementById("pcs").value)||0;
-var target=Number(document.getElementById("target").value);
-document.getElementById("labelTarget").textContent=target;
-if(pcs<=0){document.getElementById("hasil").innerHTML="Isi jumlah pcs dulu ya, biar HPP per pcs bisa dihitung.";return}
-var hpp=total/pcs;
-var harga=hpp/(1-target/100);
-var nama=document.getElementById("produk").value||"Produk kamu";
-document.getElementById("hasil").innerHTML=
-nama+"<br>Total modal: "+rp(total)+"<br>"+
-"HPP per pcs: <b>"+rp(hpp)+"</b><br>"+
-"Saran harga jual: <b>"+rp(harga)+"</b><br>"+
-"Untung per pcs: "+rp(harga-hpp);
+function hitungShopee(){
+ const admin=n('sAdmin')/100;
+ if(admin>=1)return alert('Admin harus di bawah 100%');
+ const harga=(n('sModal')+n('sUntung')+n('sTetap'))/(1-admin);
+ tampil('sHasil','Pasang harga: <b>'+rp(harga)+'</b><br>'+
+ 'Potongan admin: '+rp(harga*admin)+'<br>Biaya tetap: '+rp(n('sTetap'))+
+ '<br>Kamu terima bersih: '+rp(harga-harga*admin-n('sTetap'))+
+ '<br>Untung per pcs: <b>'+rp(n('sUntung'))+'</b>');
+   }function hitungUntung(){
+ const omzet=n('uHarga')*n('uQty'),admin=omzet*n('uAdmin')/100;
+ const modal=n('uModal')*n('uQty');
+ const laba=omzet-modal-admin-n('uOngkir')-n('uLain');
+ tampil('uHasil','Omzet: '+rp(omzet)+'<br>Total modal: '+rp(modal)+
+ '<br>Potongan admin: '+rp(admin)+'<br>Untung bersih: <b>'+rp(laba)+'</b>'+
+ (n('uQty')?'<br>Untung per pcs: '+rp(laba/n('uQty')):'')+
+ (omzet?'<br>Margin: '+(laba/omzet*100).toFixed(1)+'%':''));
 }
-["kemasan","ongkir","pcs","produk"].forEach(function(id){
-document.getElementById(id).addEventListener("input",hitung);
-});
-tambahBahan("Bahan utama","");
-tambahBahan("Bumbu / bahan lain","");
-hitung();
+function hitungSplit(){
+ const orang=n('bOrang');if(!orang)return alert('Isi berapa orang ya');
+ const total=n('bTotal')*(1+(n('bPajak')+n('bTip'))/100);
+ tampil('bHasil','Total setelah pajak & tip: '+rp(total)+
+ '<br>Per orang: <b>'+rp(total/orang)+'</b>');
+        }function bikinInvoice(){
+ const sub=n('iQty')*n('iHarga'),total=sub+n('iOngkir')-n('iDiskon');
+ const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function ubahNominal(qris,nominal){
+ let s=qris.slice(0,-4);
+ s=s.replace('010211','010212');
+ s=s.replace(/54\d{2}\d+/,'');
+ const amt=String(Math.round(nominal));
+ const tag='54'+String(amt.length).padStart(2,'0')+amt;
+ const i=s.indexOf('5802ID');
+ if(i<0)throw 'bukan QRIS';
+ s=s.slice(0,i)+tag+s.slice(i)+'6304';
+ return s+crc16(s);
+}
+ $('iTeks').textContent=
+ '*'+($('iToko').value||'Invoice')+'*\n'+tgl+'\n--------------------------\n'+
+ 'Pembeli: '+($('iPembeli').value||'-')+'\n\n'+
+ ($('iBarang').value||'Barang')+' x'+n('iQty')+'\n'+rp(n('iHarga'))+' = '+rp(sub)+'\n'+
+ 'Ongkir: '+rp(n('iOngkir'))+'\nDiskon: -'+rp(n('iDiskon'))+
+ '\n--------------------------\n*TOTAL: '+rp(total)+'*\n\nTerima kasih sudah order 🙏';
+ $('iHasil').style.display='block';
+}
+function copyInvoice(){navigator.clipboard.writeText($('iTeks').textContent);alert('Invoice tercopy, tinggal paste ke WA pembeli')}
+function kirimWA(){window.open('https://wa.me/?text='+encodeURIComponent($('iTeks').textContent))}function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function ubahNominal(qris,nominal){
+ let s=qris.slice(0,-4);
+ s=s.replace('010211','010212');
+ s=s.replace(/54\d{2}\d+/,'');
+ const amt=String(Math.round(nominal));
+ const tag='54'+String(amt.length).padStart(2,'0')+amt;
+ const i=s.indexOf('5802ID');
+ if(i<0)throw 'bukan QRIS';
+ s=s.slice(0,i)+tag+s.slice(i)+'6304';
+ return s+crc16(s);
+}function bikinQR(){
+ const f=$('qFile').files[0],nominal=n('qNominal');
+ if(!f)return alert('Upload dulu foto QRIS kamu');
+ if(!nominal)return alert('Isi nominalnya dulu ya');
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const x=c.getContext('2d');x.drawImage(img,0,0);
+  const d=x.getImageData(0,0,c.width,c.height);
+  const hasil=jsQR(d.data,c.width,c.height);
+  if(!hasil)return alert('QR tidak terbaca. Coba foto yang lebih jelas dan lurus ya');
+  try{
+   const baru=ubahNominal(hasil.data,nominal);
+   $('qrOut').innerHTML='';
+   new QRCode($('qrOut'),{text:baru,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});
+   tampil('qHasil','QR nominal <b>'+rp(nominal)+'</b> jadi. Screenshot QR di atas, kirim ke pembeli. Tes scan pakai e-wallet kamu dulu sebelum dipakai jualan ya.');
+  }catch(e){alert('File itu sepertinya bukan QRIS. Upload QRIS dari bank / e-wallet kamu ya')}
+ };
+ img.src=URL.createObjectURL(f);
+}
 </script>
 </body>
 </html>
