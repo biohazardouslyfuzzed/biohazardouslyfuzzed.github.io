@@ -307,5 +307,18 @@ function ubahNominal(qris,nominal){
  let out=bersih.map(t=>t[0]+String(t[1].length).padStart(2,'0')+t[1]).join('')+'6304';
  return out+crc16fix(out);
 }
-</script></body>
-</html>
+</script>
+<script>
+setInterval(()=>{
+ document.querySelectorAll('.hasil').forEach(h=>{
+  if(h.innerHTML.includes('Tes scan')){
+   h.innerHTML=h.innerHTML.replace('Screenshot QR di atas, kirim ke pembeli. Tes scan pakai e-wallet kamu dulu sebelum dipakai jualan ya.','Tap <b>Download QR</b>, terus kirim gambarnya ke pembeli.');
+  }
+ });
+},500);
+</script><script>
+const gaya=document.createElement('style');
+gaya.textContent='@media(min-width:900px){main{max-width:1100px;margin:0 auto}.grid{grid-template-columns:repeat(4,1fr)}section.tool{max-width:720px;margin-left:auto;margin-right:auto}}';
+document.head.appendChild(gaya);
+</script>
+</body></html>
