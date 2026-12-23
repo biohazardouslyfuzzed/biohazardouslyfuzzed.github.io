@@ -342,12 +342,12 @@ window.addEventListener('beforeinstallprompt',function(e){
 <div style="font-size:28px;font-weight:bold;color:#0b6e3c">📊 Hitung<span style="color:#35c759">Laris</span></div>
 <div style="color:#555;font-size:13px;margin:4px 0 18px">Aplikasi kasir &amp; pembukuan<br>untuk UMKM Indonesia</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left">
-<a href="#" onclick="alert('HitungLaris adalah aplikasi bantu hitung HPP, harga jual, dan keuangan usaha kecil.');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">ℹ️ Tentang ›</a>
-<a href="#" onclick="alert('Kebijakan Privasi: Semua data hanya disimpan di HP kamu sendiri. Kami tidak mengumpulkan atau membagikan data kamu.');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">🛡️ Kebijakan Privasi ›</a>
-<a href="#" onclick="alert('Syarat Penggunaan: Hasil perhitungan adalah perkiraan. Keputusan harga dan usaha tetap tanggung jawab pengguna.');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">📄 Syarat Penggunaan ›</a>
-<a href="#" onclick="alert('Bantuan: Pilih menu Hitung HPP untuk menghitung modal per produk, lalu Harga Jual untuk menentukan harga dan untung.');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">🎧 Bantuan ›</a>
+<a href="#" onclick="showInfo('tentang');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">ℹ️ Tentang ›</a>
+<a href="#" onclick="showInfo('privasi');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">🛡️ Kebijakan Privasi ›</a>
+<a href="#" onclick="showInfo('syarat');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">📄 Syarat Penggunaan ›</a>
+<a href="#" onclick="showInfo('bantuan');return false" style="background:#fff;padding:14px;border-radius:14px;color:#123;text-decoration:none;box-shadow:0 2px 8px #0001">🎧 Bantuan ›</a>
 </div>
-<a href="mailto:hitunglaris@gmail.com" style="display:inline-block;background:#fff;margin:16px 0;padding:10px 18px;border-radius:12px;color:#0b6e3c;text-decoration:none;box-shadow:0 2px 8px #0001">✉️ hitunglaris@gmail.com</a>
+<a href="#" onclick="showInfo('hubungi');return false" style="display:inline-block;background:#fff;margin:16px 0;padding:12px 22px;border-radius:12px;color:#0b6e3c;text-decoration:none;box-shadow:0 2px 8px #0001">✉️ <b>Hubungi Kami</b></a>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left">
 <a href="mailto:hitunglaris@gmail.com?subject=Ulasan%20HitungLaris&body=Halo%2C%20ulasan%20saya%3A%20" style="background:linear-gradient(90deg,#0b8a44,#35c759);padding:14px;border-radius:14px;color:#fff;text-decoration:none">⭐ <b>Kasih Ulasan</b><br><small>Kirim lewat email</small></a>
 <a href="#" onclick="if(navigator.share){navigator.share({title:'HitungLaris',text:'Cobain HitungLaris, aplikasi hitung HPP buat usaha:',url:location.href})}else{navigator.clipboard.writeText(location.href);alert('Link tersalin!')}return false" style="background:#fff;border:1.5px solid #35c759;padding:14px;border-radius:14px;color:#0b6e3c;text-decoration:none">🔗 <b>Bagikan Aplikasi</b><br><small>Ajak teman jualan</small></a>
@@ -355,5 +355,24 @@ window.addEventListener('beforeinstallprompt',function(e){
 <div style="display:inline-block;background:#eef2ee;color:#666;padding:6px 14px;border-radius:20px;font-size:12px;margin:18px 0 12px">🏷️ Versi 1.0</div>
 <div style="border-top:1px dashed #ccc;padding-top:12px;color:#555;font-size:12px">© 2026 <b style="color:#0b6e3c">HitungLaris</b>. Hak cipta dilindungi.</div>
 </div>
+<div id="infoBg" onclick="if(event.target==this)closeInfo()" style="display:none;position:fixed;inset:0;background:#0008;z-index:999">
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:22px;max-height:85vh;overflow:auto;font-family:sans-serif">
+<div style="width:44px;height:5px;background:#ddd;border-radius:3px;margin:0 auto 16px"></div>
+<h2 id="infoTitle" style="margin:0 0 12px;color:#0b6e3c"></h2>
+<div id="infoBody" style="color:#333;line-height:1.7;font-size:14px"></div>
+<button onclick="closeInfo()" style="width:100%;background:#12a150;color:#fff;border:0;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;margin-top:18px">Tutup</button>
+</div></div>
+<script>
+var topik='Tanya Fitur';
+var INFO={
+tentang:['ℹ️ Tentang HitungLaris','<p>HitungLaris adalah aplikasi bantu hitung untuk usaha kecil dan UMKM Indonesia.</p><p>Dengan HitungLaris kamu bisa menghitung HPP per produk, menentukan harga jual dan keuntungan, serta mencatat keuangan usaha, langsung dari HP tanpa ribet.</p><p>Aplikasi ini bisa dipakai offline, dan semua data tersimpan aman di HP kamu sendiri.</p>'],
+privasi:['🛡️ Kebijakan Privasi','<p><b>1. Data yang disimpan</b><br>Semua data yang kamu masukkan, seperti bahan, harga, dan catatan keuangan, hanya disimpan di HP kamu sendiri.</p><p><b>2. Tidak dikirim ke mana pun</b><br>Kami tidak mengumpulkan, melihat, menjual, atau membagikan data kamu ke pihak mana pun.</p><p><b>3. Tanpa akun</b><br>Kamu tidak perlu daftar atau login untuk memakai aplikasi ini.</p><p><b>4. Hapus data</b><br>Data bisa hilang kalau kamu menghapus data aplikasi atau berganti HP, jadi catat atau cadangkan data pentingmu sendiri ya.</p>'],
+syarat:['📄 Syarat Penggunaan','<p><b>1. Alat bantu hitung</b><br>HitungLaris adalah alat bantu. Hasil perhitungan adalah perkiraan berdasarkan angka yang kamu masukkan.</p><p><b>2. Tanggung jawab pengguna</b><br>Keputusan harga jual, pembelian bahan, dan jalannya usaha tetap tanggung jawab kamu sebagai pemilik usaha.</p><p><b>3. Periksa kembali</b><br>Selalu periksa kembali angka yang kamu masukkan sebelum mengambil keputusan.</p><p><b>4. Perubahan layanan</b><br>Fitur aplikasi dapat berubah atau ditambah sewaktu-waktu untuk perbaikan.</p>'],
+bantuan:['🎧 Bantuan','<p><b>Hitung HPP</b><br>Masukkan bahan dan biayanya, aplikasi menghitung modal per produk.</p><p><b>Harga Jual</b><br>Tentukan mau untung berapa persen, aplikasi menghitung harga jualnya.</p><p><b>Catatan keuangan</b><br>Catat pemasukan dan pengeluaran biar tahu usaha untung atau rugi.</p><p><b>Data saya hilang?</b><br>Data tersimpan di HP ini. Kalau ganti HP atau hapus data aplikasi, data ikut hilang.</p><p>Masih bingung? Hubungi kami lewat menu Hubungi Kami di bawah.</p>'],
+hubungi:['✉️ Hubungi Kami','<p>Ada pertanyaan, saran, atau nemu error? Hubungi kami ya.</p><p><b>Pilih topik:</b></p><p><button onclick="setTopik(this)" style="padding:10px 14px;border-radius:20px;border:1.5px solid #12a150;background:#eefaf1">Tanya Fitur</button> <button onclick="setTopik(this)" style="padding:10px 14px;border-radius:20px;border:1.5px solid #ccc;background:#fff">Lapor Error</button> <button onclick="setTopik(this)" style="padding:10px 14px;border-radius:20px;border:1.5px solid #ccc;background:#fff">Kasih Saran</button></p><a id="mailBtn" href="mailto:hitunglaris@gmail.com?subject=Tanya%20Fitur%20HitungLaris" style="display:block;text-align:center;background:#12a150;color:#fff;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold">✉️ Kirim Email</a><p style="text-align:center;color:#0b6e3c">hitunglaris@gmail.com</p><p>🕐 <b>Jam layanan</b><br>Senin–Sabtu, dibalas maksimal 1x24 jam.</p><p style="background:#fff8e6;padding:12px;border-radius:12px">💡 Sebelum menghubungi, cek menu <b>Bantuan</b> dulu ya, siapa tahu jawabannya sudah ada.</p>']
+};
+function showInfo(k){document.getElementById('infoTitle').innerHTML=INFO[k][0];document.getElementById('infoBody').innerHTML=INFO[k][1];document.getElementById('infoBg').style.display='block';}
+function closeInfo(){document.getElementById('infoBg').style.display='none';}
+function setTopik(b){topik=b.innerText;var bs=b.parentNode.querySelectorAll('button');bs.forEach(function(x){x.style.background='#fff';x.style.borderColor='#ccc';});b.style.background='#eefaf1';b.style.borderColor='#12a150';document.getElementById('mailBtn').href='mailto:hitunglaris@gmail.com?subject='+encodeURIComponent(topik+' HitungLaris');}
+</script>
 </body></html>
- 
