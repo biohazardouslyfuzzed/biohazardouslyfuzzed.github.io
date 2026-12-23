@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HitungLaris - Kalkulator Untung Jualan</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f6f7f9;margin:0;padding:20px;color:#222}
+.box{max-width:480px;margin:auto;background:#fff;padding:24px;border-radius:16px}
+h1{color:#0a7a42;margin:0 0 8px}
+label{display:block;margin-top:16px;font-weight:bold}
+input{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;margin-top:20px;background:#0a7a42;color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:bold}
+#hasil{margin-top:20px;background:#eaf7ef;padding:16px;border-radius:10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>HitungLaris</h1>
+<p>Hitung untung jualanmu dengan cepat, gratis.</p>
+<label>Harga modal (Rp)</label>
+<input id="modal" type="number" placeholder="Contoh: 50000">
+<label>Harga jual (Rp)</label>
+<input id="jual" type="number" placeholder="Contoh: 75000">
+<label>Biaya lain per pcs (Rp)</label>
+<input id="biaya" type="number" placeholder="Ongkir, packing, admin marketplace">
+<button onclick="hitung()">Hitung Untung</button>
+<div id="hasil">Hasilnya muncul di sini.</div>
+</div>
+<script>
+function rp(n){return "Rp" + Math.round(n).toLocaleString("id-ID")}
+function hitung(){
+var modal=Number(document.getElementById("modal").value)||0;
+var jual=Number(document.getElementById("jual").value)||0;
+var biaya=Number(document.getElementById("biaya").value)||0;
+var untung=jual-modal-biaya;
+var margin=jual>0?(untung/jual*100):0;
+document.getElementById("hasil").innerHTML=
+"Untung per pcs: <b>"+rp(untung)+"</b><br>"+
+"Margin: <b>"+margin.toFixed(1)+"%</b>";
+}
+</script>
+</body>
+</html>
