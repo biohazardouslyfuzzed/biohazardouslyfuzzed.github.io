@@ -321,4 +321,20 @@ const gaya=document.createElement('style');
 gaya.textContent='@media(min-width:900px){main{max-width:1100px;margin:0 auto}.grid{grid-template-columns:repeat(4,1fr)}section.tool{max-width:720px;margin-left:auto;margin-right:auto}}';
 document.head.appendChild(gaya);
 </script>
-</body></html>
+<script>
+var lk=document.createElement('link');
+lk.rel='manifest';lk.href='manifest.json';
+document.head.appendChild(lk);
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js');
+}
+var ajakan=null;
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault();ajakan=e;
+ var b=document.createElement('button');
+ b.textContent='📲 Instal Aplikasi HitungLaris';
+ b.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;padding:14px;background:#14532d;color:#fff;border:0;border-radius:12px;font-size:16px;font-weight:bold;z-index:99';
+ b.onclick=function(){ajakan.prompt();b.remove();};
+ document.body.appendChild(b);
+});
+</script>/body></html>
