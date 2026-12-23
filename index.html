@@ -3,42 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HitungLaris - Kalkulator Untung Jualan</title>
+<title>HitungLaris - Hitung HPP, Harga Jual & Untung Jualan</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f6f7f9;margin:0;padding:20px;color:#222}
-.box{max-width:480px;margin:auto;background:#fff;padding:24px;border-radius:16px}
-h1{color:#0a7a42;margin:0 0 8px}
-label{display:block;margin-top:16px;font-weight:bold}
-input{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;margin-top:20px;background:#0a7a42;color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:bold}
-#hasil{margin-top:20px;background:#eaf7ef;padding:16px;border-radius:10px;line-height:1.7}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6f4;color:#17251b}
+header{position:sticky;top:0;background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 8px #0001;z-index:9}
+.logo{font-size:22px;font-weight:900}.logo span{color:#0a7a42}
+.btn{background:#0a7a42;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}
+.hero{text-align:center;padding:28px 8px}
+.badge{display:inline-block;background:#e2f4e9;color:#0a7a42;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:bold}
+h1{font-size:38px;line-height:1.15;margin:16px 0}h1 span{color:#0a7a42}
+.hero p{color:#5a6a5e;font-size:17px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.card{background:#fff;border-radius:16px;padding:18px;cursor:pointer;border:2px solid transparent}
+.card.aktif{border-color:#0a7a42}.ikon{font-size:30px}.card h3{margin:10px 0 6px}.card p{margin:0;color:#66756a;font-size:14px;line-height:1.5}
+.panel{background:#fff;border-radius:18px;padding:22px;margin-top:18px}
+label{display:block;font-weight:bold;margin-top:16px}
+input{width:100%;padding:13px;margin-top:7px;border:1px solid #ccd6ce;border-radius:11px;font-size:16px}
+.bahan{display:grid;grid-template-columns:1.4fr 1fr 42px;gap:8px;margin-top:10px}
+.hapus{background:#ffe9e9;color:#c0392b;border:0;border-radius:10px;font-size:18px}
+.tambah{width:100%;margin-top:12px;padding:13px;border:2px dashed #0a7a42;background:#eef8f1;color:#0a7a42;border-radius:11px;font-weight:bold}
+input[type=range]{padding:0}
+.hasil{background:#0a7a42;color:#fff;border-radius:16px;padding:20px;margin-top:22px;line-height:1.8}
+.hasil b{font-size:22px}
+footer{text-align:center;color:#7a877d;padding:28px;font-size:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:52px}}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>HitungLaris</h1>
-<p>Hitung untung jualanmu dengan cepat, gratis.</p>
-<label>Harga modal (Rp)</label>
-<input id="modal" type="number" placeholder="Contoh: 50000">
-<label>Harga jual (Rp)</label>
-<input id="jual" type="number" placeholder="Contoh: 75000">
-<label>Biaya lain per pcs (Rp)</label>
-<input id="biaya" type="number" placeholder="Ongkir, packing, admin marketplace">
-<button onclick="hitung()">Hitung Untung</button>
-<div id="hasil">Hasilnya muncul di sini.</div>
+<header><div class="logo">Hitung<span>Laris</span></div><button class="btn" onclick="keHPP()">Mulai Hitung</button></header>
+<div class="wrap">
+<section class="hero">
+<div class="badge">GRATIS TANPA DAFTAR</div>
+<h1>Hitung HPP, harga jual, dan untung <span>tanpa ribet.</span></h1>
+<p>Buat penjual makanan, online shop, dan UMKM. Isi angka, hasil keluar detik itu juga.</p>
+<button class="btn" onclick="keHPP()">Coba Hitung HPP</button>
+</section>
+<div class="grid">
+<div class="card aktif" onclick="keHPP()"><div class="ikon">🧮</div><h3>Hitung HPP</h3><p>Modal per pcs dari bahan, kemasan, dan ongkir.</p></div>
+<div class="card" onclick="segera()"><div class="ikon">🛒</div><h3>Harga Jual Shopee</h3><p>Hitung harga biar tetap untung setelah admin.</p></div>
+<div class="card" onclick="segera()"><div class="ikon">💰</div><h3>Untung Bersih</h3><p>Cek laba asli dari harga jual dan semua biaya.</p></div>
+<div class="card" onclick="segera()"><div class="ikon">👥</div><h3>Split Bill</h3><p>Bagi tagihan bareng teman, adil sampai rupiah.</p></div>
+<div class="card" onclick="segera()"><div class="ikon">🧾</div><h3>Bikin Invoice</h3><p>Nota rapi buat kirim ke pembeli lewat WA.</p></div>
+<div class="card" onclick="segera()"><div class="ikon">📱</div><h3>QR Nominal</h3><p>QRIS dengan nominal pas, pembeli tinggal scan.</p></div>
 </div>
+<section class="panel" id="hpp">
+<h2>🧮 Kalkulator HPP</h2>
+<label>Nama produk</label>
+<input id="produk" placeholder="Contoh: Seblak Ceker">
+<label>Bahan-bahan (nama dan harga total)</label>
+<div id="daftarBahan"></div>
+<button class="tambah" onclick="tambahBahan()">+ Tambah Bahan</button>
+<label>Biaya kemasan total (Rp)</label>
+<input id="kemasan" type="number" placeholder="Contoh: 10000">
+<label>Ongkir / transport belanja (Rp)</label>
+<input id="ongkir" type="number" placeholder="Contoh: 15000">
+<label>Jadi berapa pcs?</label>
+<input id="pcs" type="number" placeholder="Contoh: 20">
+<label>Target untung: <span id="labelTarget">40</span>%</label>
+<input id="target" type="range" min="5" max="80" value="40" oninput="hitung()">
+<div class="hasil" id="hasil">Isi bahan dan jumlah pcs, hasilnya muncul di sini.</div>
+</section>
+</div>
+<footer>HitungLaris, dibuat buat penjual Indonesia.</footer>
 <script>
-function rp(n){return "Rp" + Math.round(n).toLocaleString("id-ID")}
-function hitung(){
-var modal=Number(document.getElementById("modal").value)||0;
-var jual=Number(document.getElementById("jual").value)||0;
-var biaya=Number(document.getElementById("biaya").value)||0;
-var untung=jual-modal-biaya;
-var margin=jual>0?(untung/jual*100):0;
-document.getElementById("hasil").innerHTML=
-"Untung per pcs: <b>"+rp(untung)+"</b><br>"+
-"Margin: <b>"+margin.toFixed(1)+"%</b>";
+function rp(n){return "Rp"+Math.round(n).toLocaleString("id-ID")}
+function keHPP(){document.getElementById("hpp").scrollIntoView({behavior:"smooth"})}
+function segera(){alert("Tool ini lagi disiapin, nyusul tahap berikutnya ya.")}
+function tambahBahan(nama,harga){
+var d=document.createElement("div");d.className="bahan";
+d.innerHTML='<input placeholder="Nama bahan" value="'+(nama||"")+'"><input type="number" placeholder="Harga Rp" value="'+(harga||"")+'" oninput="hitung()"><button class="hapus" onclick="this.parentNode.remove();hitung()">×</button>';
+document.getElementById("daftarBahan").appendChild(d);
 }
+function hitung(){
+var total=0,items=document.querySelectorAll("#daftarBahan input[type=number]");
+items.forEach(function(i){total+=Number(i.value)||0});
+total+=(Number(document.getElementById("kemasan").value)||0);
+total+=(Number(document.getElementById("ongkir").value)||0);
+var pcs=Number(document.getElementById("pcs").value)||0;
+var target=Number(document.getElementById("target").value);
+document.getElementById("labelTarget").textContent=target;
+if(pcs<=0){document.getElementById("hasil").innerHTML="Isi jumlah pcs dulu ya, biar HPP per pcs bisa dihitung.";return}
+var hpp=total/pcs;
+var harga=hpp/(1-target/100);
+var nama=document.getElementById("produk").value||"Produk kamu";
+document.getElementById("hasil").innerHTML=
+nama+"<br>Total modal: "+rp(total)+"<br>"+
+"HPP per pcs: <b>"+rp(hpp)+"</b><br>"+
+"Saran harga jual: <b>"+rp(harga)+"</b><br>"+
+"Untung per pcs: "+rp(harga-hpp);
+}
+["kemasan","ongkir","pcs","produk"].forEach(function(id){
+document.getElementById(id).addEventListener("input",hitung);
+});
+tambahBahan("Bahan utama","");
+tambahBahan("Bumbu / bahan lain","");
+hitung();
 </script>
 </body>
 </html>
