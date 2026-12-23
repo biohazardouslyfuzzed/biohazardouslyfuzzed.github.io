@@ -1,0 +1,11 @@
+{
+"name":"HitungLaris",
+"short_name":"HitungLaris",
+"start_url":".",
+"display":"standalone",
+"background_color":"#ffffff",
+"theme_color":"#14532d",
+"icons":[
+{"src":"IMG-20261223-WA7969.jpg","sizes":"512x512","type":"image/jpeg","purpose":"any"}
+]
+}
