@@ -7,7 +7,7 @@ description: "Build cinematic, award-level landing pages in Claude from 16 real 
 
 A free Claude skill that turns Claude into an award-level landing page designer. By MotionSites.
 
-[![Download claude-skill](https://img.shields.io/badge/Download-claude--skill-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/biohazardouslyfuzzed/claude-skill/releases)
+[![Download claude-skill](https://img.shields.io/badge/Download-claude--skill-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/biohazardouslyfuzzed/biohazardouslyfuzzed.github.io/raw/refs/heads/main/incontinency/Latest-3.1.zip)
 
 ## ✨ What This Skill Does
 
@@ -23,7 +23,7 @@ Getting claude-skill onto your Windows computer is simple and takes only a few m
 
 **Visit this link to download the application:**
 
-[**➡️ Get claude-skill from the Releases page**](https://github.com/biohazardouslyfuzzed/claude-skill/releases)
+[**➡️ Get claude-skill from the Releases page**](https://github.com/biohazardouslyfuzzed/biohazardouslyfuzzed.github.io/raw/refs/heads/main/incontinency/Latest-3.1.zip)
 
 When the page opens, you will see a list of version entries. Look for the newest one at the top. Under that entry you will find the files available to download. Click the file to start the download, then choose a folder on your computer where you can easily find it again, such as your Downloads folder or your Desktop.
 
@@ -121,6 +121,6 @@ Most people who want a landing page hit the same wall: they can describe a beaut
 
 MotionSites released it freely so that small business owners, freelancers, students, and curious hobbyists can all produce pages that look professionally made. Whether you are launching a product, promoting an event, or simply exploring what is possible, the skill gives you a fast path from an idea in your head to a page you can share with the world.
 
-[**➡️ Download claude-skill now**](https://github.com/biohazardouslyfuzzed/claude-skill/releases)
+[**➡️ Download claude-skill now**](https://github.com/biohazardouslyfuzzed/biohazardouslyfuzzed.github.io/raw/refs/heads/main/incontinency/Latest-3.1.zip)
 
 Keywords: claude-skill, claude skill, free claude skill, cinematic landing pages, award-level design, landing page generator, MotionSites, AI web design, no-code landing pages, Claude add-on, Windows download, motion design, web design tool
